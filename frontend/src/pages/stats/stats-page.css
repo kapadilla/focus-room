@@ -1,0 +1,41 @@
+.stats-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-page__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+}
+
+.stats-page__back-btn {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.stats-page__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.stats-page__main {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .stats-page__main {
+    padding: 1.5rem 1rem;
+  }
+}

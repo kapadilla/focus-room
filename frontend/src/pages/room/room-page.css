@@ -1,0 +1,41 @@
+.room-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-page__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+}
+
+.room-page__back-btn {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.room-page__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.room-page__main {
+  flex: 1;
+  display: flex;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .room-page__main {
+    flex-direction: column;
+    padding: 1rem;
+  }
+}
