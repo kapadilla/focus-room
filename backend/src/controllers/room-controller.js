@@ -10,46 +10,74 @@ import {
 import { sendSuccess, sendError } from '../utils/response-utils.js';
 
 const getAllRooms = async (req, res) => {
-  const rooms = await getUserRooms(req.user.userId);
-  return sendSuccess(res, rooms);
+  try {
+    const rooms = await getUserRooms(req.user.userId);
+    return sendSuccess(res, rooms);
+  } catch (err) {
+    return sendError(res, 500, err.message);
+  }
 };
 
 const createNewRoom = async (req, res) => {
   const { name } = req.body;
   if (!name) return sendError(res, 400, 'Room name is required');
-  const room = await createRoom({ name, hostId: req.user.userId });
-  return sendSuccess(res, room, 201);
+  try {
+    const room = await createRoom({ name, hostId: req.user.userId });
+    return sendSuccess(res, room, 201);
+  } catch (err) {
+    return sendError(res, 500, err.message);
+  }
 };
 
 const getRoom = async (req, res) => {
-  const room = await getRoomById(req.params.id, req.user.userId);
-  return sendSuccess(res, room);
+  try {
+    const room = await getRoomById(req.params.id, req.user.userId);
+    return sendSuccess(res, room);
+  } catch (err) {
+    return sendError(res, 404, err.message);
+  }
 };
 
 const joinExistingRoom = async (req, res) => {
   const { inviteCode } = req.body;
   if (!inviteCode) return sendError(res, 400, 'Invite code is required');
-  const room = await joinRoom({ inviteCode, userId: req.user.userId });
-  return sendSuccess(res, room);
+  try {
+    const room = await joinRoom({ inviteCode, userId: req.user.userId });
+    return sendSuccess(res, room);
+  } catch (err) {
+    return sendError(res, 400, err.message);
+  }
 };
 
 const leaveExistingRoom = async (req, res) => {
-  await leaveRoom({ roomId: req.params.id, userId: req.user.userId });
-  return sendSuccess(res, { message: 'Left room successfully' });
+  try {
+    await leaveRoom({ roomId: req.params.id, userId: req.user.userId });
+    return sendSuccess(res, { message: 'Left room successfully' });
+  } catch (err) {
+    return sendError(res, 500, err.message);
+  }
 };
 
 const closeExistingRoom = async (req, res) => {
-  await closeRoom({ roomId: req.params.id, hostId: req.user.userId });
-  return sendSuccess(res, { message: 'Room closed' });
+  try {
+    await closeRoom({ roomId: req.params.id, hostId: req.user.userId });
+    return sendSuccess(res, { message: 'Room closed' });
+  } catch (err) {
+    return sendError(res, 403, err.message);
+  }
 };
 
 const removeRoomMember = async (req, res) => {
-  await removeMember({
-    roomId: req.params.id,
-    targetUserId: req.params.userId,
-    hostId: req.user.userId,
-  });
-  return sendSuccess(res, { message: 'Member removed' });
+  try {
+    await removeMember({
+      roomId: req.params.id,
+      targetUserId: req.params.userId,
+      hostId: req.user.userId,
+    });
+    return sendSuccess(res, { message: 'Member removed' });
+  } catch (err) {
+    return sendError(res, 403, err.message);
+  }
 };
 
 export {

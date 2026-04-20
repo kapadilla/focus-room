@@ -5,6 +5,8 @@ import { createServer } from 'http';
 import authRoutes from './routes/auth-routes.js';
 import roomRoutes from './routes/room-routes.js';
 import sessionRoutes from './routes/session-routes.js';
+import { startCleanRoomsJob } from './jobs/clean-rooms.js';
+import { initWsServer } from './ws/ws-server.js';
 
 dotenv.config();
 
@@ -23,6 +25,9 @@ app.get('/health', (req, res) => {
 });
 
 const httpServer = createServer(app);
+
+initWsServer(httpServer);
+startCleanRoomsJob();
 
 httpServer.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

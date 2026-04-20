@@ -23,7 +23,7 @@ const getUserRooms = async (userId) => {
   const result = await query(
     `SELECT r.* FROM rooms r
      JOIN room_members rm ON rm.room_id = r.id
-     WHERE rm.user_id = $1 AND rm.status = 'active'
+     WHERE rm.user_id = $1 AND rm.status IN ('active', 'idle')
      ORDER BY r.created_at DESC`,
     [userId]
   );
