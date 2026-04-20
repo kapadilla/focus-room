@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Modal from './modal.jsx';
-import './join-room.css';
+import './JoinRoomModal.css';
 
 const JoinRoomModal = ({ onClose, onJoin }) => {
   const [inviteCode, setInviteCode] = useState('');

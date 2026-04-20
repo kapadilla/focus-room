@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { login, register } from '../../services/auth-service.js';
-import './login-page.css';
+import './login.css';
 
 const LoginPage = ({ onLogin }) => {
   const [isRegistering, setIsRegistering] = useState(false);

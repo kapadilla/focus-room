@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import RoomCard from '../../components/room-card/RoomCard.jsx';
-import CreateRoomModal from '../../components/modal/create-room.jsx';
-import JoinRoomModal from '../../components/modal/join-room.jsx';
+import CreateRoomModal from '../../components/modal/CreateRoomModal.jsx';
+import JoinRoomModal from '../../components/modal/JoinRoomModal.jsx';
 import { getRooms, createRoom, joinRoom } from '../../services/room-service.js';
 import { getStats } from '../../services/session-service.js';
 import { logout } from '../../services/auth-service.js';
 import { formatDuration } from '../../utils/date-utils.js';
-import './dashboard-page.css';
+import './dashboard.css';
 
 const StatCard = ({ label, value }) => (
   <div className="dashboard-page__stat-card">

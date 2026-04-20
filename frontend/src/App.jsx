@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import LoginPage from './pages/login/login-page.jsx';
-import DashboardPage from './pages/dashboard/dashboard-page.jsx';
-import RoomPage from './pages/room/room-page.jsx';
-import StatsPage from './pages/stats/stats-page.jsx';
+import LoginPage from './pages/login/login.jsx';
+import DashboardPage from './pages/dashboard/dashboard.jsx';
+import RoomPage from './pages/room/room.jsx';
+import StatsPage from './pages/stats/stats.jsx';
 
 const getPath = () => window.location.pathname;
 

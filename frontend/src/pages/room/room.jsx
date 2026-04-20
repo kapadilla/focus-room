@@ -1,4 +1,4 @@
-import './room-page.css';
+import './room.css';
 
 const RoomPage = ({ user, roomId, onNavigate }) => {
   return (

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { formatDuration } from '../../utils/date-utils.js';
-import './timer.css';
+import './Timer.css';
 
 const CIRCLE_RADIUS = 90;
 const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * CIRCLE_RADIUS;

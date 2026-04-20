@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Modal from './modal.jsx';
-import './create-room.css';
+import './CreateRoomModal.css';
 
 const CreateRoomModal = ({ onClose, onCreate }) => {
   const [name, setName] = useState('');

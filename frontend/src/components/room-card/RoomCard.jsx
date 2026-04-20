@@ -1,4 +1,4 @@
-import './room-card.css';
+import './RoomCard.css';
 
 const StatusDot = ({ status }) => (
   <span className={`room-card__dot room-card__dot--${status}`} />

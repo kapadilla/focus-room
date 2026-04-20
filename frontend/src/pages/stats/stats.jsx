@@ -1,4 +1,4 @@
-import './stats-page.css';
+import './stats.css';
 
 const StatsPage = ({ user, onNavigate }) => {
   return (
