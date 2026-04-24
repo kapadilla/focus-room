@@ -1,18 +1,13 @@
 import {
-  createRoom,
-  getUserRooms,
-  getRoomById,
-  joinRoom,
-  leaveRoom,
-  closeRoom,
-  removeMember,
+  createRoom, getUserRooms, getRoomById,
+  joinRoom, leaveRoom, closeRoom, removeMember,
 } from '../services/room-service.js';
 import { sendSuccess, sendError } from '../utils/response-utils.js';
 
 const getAllRooms = async (req, res) => {
   try {
     const rooms = await getUserRooms(req.user.userId);
-    return sendSuccess(res, rooms);
+    return sendSuccess(res, rooms, 200);
   } catch (err) {
     return sendError(res, 500, err.message);
   }
@@ -31,8 +26,8 @@ const createNewRoom = async (req, res) => {
 
 const getRoom = async (req, res) => {
   try {
-    const room = await getRoomById(req.params.id, req.user.userId);
-    return sendSuccess(res, room);
+    const room = await getRoomById(req.params.id);
+    return sendSuccess(res, room, 200);
   } catch (err) {
     return sendError(res, 404, err.message);
   }
@@ -43,16 +38,16 @@ const joinExistingRoom = async (req, res) => {
   if (!inviteCode) return sendError(res, 400, 'Invite code is required');
   try {
     const room = await joinRoom({ inviteCode, userId: req.user.userId });
-    return sendSuccess(res, room);
+    return sendSuccess(res, room, 200);
   } catch (err) {
-    return sendError(res, 400, err.message);
+    return sendError(res, 404, err.message);
   }
 };
 
 const leaveExistingRoom = async (req, res) => {
   try {
     await leaveRoom({ roomId: req.params.id, userId: req.user.userId });
-    return sendSuccess(res, { message: 'Left room successfully' });
+    return sendSuccess(res, { message: 'Left room successfully' }, 200);
   } catch (err) {
     return sendError(res, 500, err.message);
   }
@@ -61,7 +56,7 @@ const leaveExistingRoom = async (req, res) => {
 const closeExistingRoom = async (req, res) => {
   try {
     await closeRoom({ roomId: req.params.id, hostId: req.user.userId });
-    return sendSuccess(res, { message: 'Room closed' });
+    return sendSuccess(res, { message: 'Room closed' }, 200);
   } catch (err) {
     return sendError(res, 403, err.message);
   }
@@ -74,18 +69,10 @@ const removeRoomMember = async (req, res) => {
       targetUserId: req.params.userId,
       hostId: req.user.userId,
     });
-    return sendSuccess(res, { message: 'Member removed' });
+    return sendSuccess(res, { message: 'Member removed' }, 200);
   } catch (err) {
     return sendError(res, 403, err.message);
   }
 };
 
-export {
-  getAllRooms,
-  createNewRoom,
-  getRoom,
-  joinExistingRoom,
-  leaveExistingRoom,
-  closeExistingRoom,
-  removeRoomMember,
-};
+export { getAllRooms, createNewRoom, getRoom, joinExistingRoom, leaveExistingRoom, closeExistingRoom, removeRoomMember };

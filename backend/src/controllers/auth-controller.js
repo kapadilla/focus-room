@@ -29,7 +29,7 @@ const login = async (req, res) => {
   }
   try {
     const result = await loginUser({ email, password });
-    return sendSuccess(res, result);
+    return sendSuccess(res, result, 200);
   } catch (err) {
     return sendError(res, 401, err.message);
   }

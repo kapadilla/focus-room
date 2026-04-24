@@ -4,7 +4,7 @@ const getSessions = () => get('/sessions');
 
 const getStats = () => get('/sessions/stats');
 
-const startSession = (roomId, targetTime) => post('/sessions', { roomId, targetTime });
+const startSession = (roomId, targetSeconds) => post('/sessions', { roomId, targetSeconds });
 
 const pauseSession = (sessionId) => post(`/sessions/${sessionId}/pause`);
 

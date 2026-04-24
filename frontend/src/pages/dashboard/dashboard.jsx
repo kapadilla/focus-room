@@ -6,6 +6,7 @@ import { getRooms, createRoom, joinRoom } from '../../services/room-service.js';
 import { getStats } from '../../services/session-service.js';
 import { logout } from '../../services/auth-service.js';
 import { formatDuration } from '../../utils/date-utils.js';
+import { useActiveSessions } from '../../hooks/useActiveSessions.js';
 import './dashboard.css';
 
 const StatCard = ({ label, value }) => (
@@ -23,6 +24,7 @@ const DashboardPage = ({ user, onLogout, onNavigate }) => {
   const [error, setError] = useState('');
   const [isShowingCreateModal, setIsShowingCreateModal] = useState(false);
   const [isShowingJoinModal, setIsShowingJoinModal] = useState(false);
+  const { activeSessions } = useActiveSessions();
 
   const fetchRooms = async () => {
     try {
@@ -139,7 +141,12 @@ const DashboardPage = ({ user, onLogout, onNavigate }) => {
           ) : (
             <div className="dashboard-page__rooms-grid">
               {rooms.map((room) => (
-                <RoomCard key={room.id} room={room} onJoin={handleEnterRoom} />
+                <RoomCard
+                  key={room.id}
+                  room={room}
+                  onJoin={handleEnterRoom}
+                  activeUserTimer={activeSessions[room.id]}
+                />
               ))}
             </div>
           )}

@@ -1,43 +1,31 @@
 const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:3000';
 
 let socket = null;
+let currentRoomId = null;
 const listeners = {};
 
 const getToken = () => sessionStorage.getItem('token');
 
 const connect = (roomId) => {
-  const token = getToken();
-  socket = new WebSocket(`${WS_URL}?token=${token}&roomId=${roomId}`);
-
-  socket.onopen = () => {
-    console.log('[ws] Connected to room:', roomId);
-  };
-
+  currentRoomId = roomId;
+  socket = new WebSocket(`${WS_URL}?token=${getToken()}&roomId=${roomId}`);
+  socket.onopen = () => console.log('[ws] Connected to room:', roomId);
   socket.onmessage = (event) => {
     const message = JSON.parse(event.data);
     const handlers = listeners[message.type] || [];
     handlers.forEach((handler) => handler(message.payload));
   };
-
-  socket.onclose = () => {
-    console.log('[ws] Disconnected');
-  };
-
-  socket.onerror = (err) => {
-    console.error('[ws] Error:', err);
-  };
+  socket.onclose = () => { console.log('[ws] Disconnected'); currentRoomId = null; };
+  socket.onerror = (err) => console.error('[ws] Error:', err);
 };
 
 const disconnect = () => {
-  if (socket) {
-    socket.close();
-    socket = null;
-  }
+  if (socket) { socket.close(); socket = null; currentRoomId = null; }
 };
 
-const send = (type, payload) => {
+const send = (type, payload = {}) => {
   if (socket && socket.readyState === WebSocket.OPEN) {
-    socket.send(JSON.stringify({ type, payload }));
+    socket.send(JSON.stringify({ type, roomId: currentRoomId, payload }));
   }
 };
 
